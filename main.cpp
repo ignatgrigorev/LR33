@@ -13,6 +13,7 @@ public:
     UCH(string n = "", int a = 0) : name(n), age(a) {}
 };
 
+// --- Класс день рождения ---
 class DR {
 private:
     vector<UCH> participants;
@@ -28,9 +29,21 @@ public:
         participants.push_back(p);
         cout << p.name << " добавлен(а)!\n";
     }
+    // Просмотр всех участников
+    void showUCHs() {
+        if (participants.empty()) {
+            cout << "Нет зарегистрированных участников.\n";
+            return;
+        }
+        cout << "\nСписок участников:\n";
+        for (int i = 0; i < participants.size(); i++) {
+            cout << i + 1 << ". " << participants[i].name
+                 << ", " << participants[i].age << " лет\n";
+        }
+    }
 };
 
-// Класс управления программой
+//--- Класс управления программой ---
 class UP {
 private:
     DR birthday;
@@ -41,7 +54,8 @@ public:
         while (running) {
             cout << "\nМеню управления:\n";
             cout << "1. Добавить участника\n";
-            cout << "2. Выйти из программы\n";
+            cout << "2. Показать всех участников\n";
+            cout << "3. Выйти из программы\n";
             cout << "Выберите действие: ";
 
             int choice;
@@ -60,6 +74,9 @@ public:
                     break;
                 }
                 case 2:
+                    birthday.showUCHs();
+                    break;
+                case 3:
                     cout << "Выход из программы.\n";
                     running = false;
                     break;
